@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduBridge | Learn by speaking</title>
+  <meta name="description" content="A voice-first learning companion that helps students explain, understand and improve.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="EduBridge home">
+        <span class="brand-mark">E</span><span>EduBridge</span>
+      </a>
+      <span class="tagline">Learn by speaking. Understand by explaining.</span>
+      <span class="theme-pill">Inclusive education</span>
+    </header>
+
+    <main>
+      <section class="hero" id="welcome">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+          <h1>Don't just study it.<br><span>Speak it. Understand it.</span></h1>
+          <p class="intro">Explain what you know in your own words. EduBridge helps you discover what you've understood and what to revisit.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="book">✦<br><span>Learn</span></div>
+          <div class="bubble bubble-a">Ask</div><div class="bubble bubble-b">Speak</div>
+        </div>
+      </section>
+
+      <section class="lesson-card" aria-labelledby="lesson-title">
+        <div class="lesson-heading">
+          <div><p class="eyebrow">DEMO LESSON</p><h2 id="lesson-title">Photosynthesis</h2></div>
+          <span class="level">Biology · School level</span>
+        </div>
+        <p class="lesson-description">Let's explore how plants make their own food. Start by explaining it as if you were teaching a friend.</p>
+        <div class="topic-row">
+          <label for="language">Spoken language</label>
+          <select id="language">
+            <option value="en-IN">English</option>
+            <option value="ta-IN">Tamil</option>
+            <option value="hi-IN">Hindi</option>
+          </select>
+          <button class="secondary" id="readPrompt">Read prompt aloud</button>
+        </div>
+        <div class="prompt-box">
+          <span class="prompt-icon">✎</span>
+          <div><strong>Your challenge</strong><p>How do plants prepare their food? Explain the process in your own words.</p></div>
+        </div>
+
+        <div class="recording-panel">
+          <div class="mic-area">
+            <button id="micButton" class="mic-button" aria-label="Start voice input"><span class="mic-icon">🎙</span></button>
+            <p id="micStatus" class="mic-status">Tap the microphone and start speaking</p>
+            <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="transcript-area">
+            <label for="answer">Your explanation</label>
+            <textarea id="answer" rows="4" placeholder="Your speech will appear here. You can also type your answer..."></textarea>
+            <div class="transcript-actions"><button class="secondary" id="clearAnswer">Clear</button><span id="wordCount">0 words</span></div>
+          </div>
+        </div>
+        <div class="main-actions">
+          <button class="primary" id="analyzeButton">Check my understanding <span>→</span></button>
+          <button class="secondary" id="resetButton">Start over</button>
+        </div>
+        <p class="privacy-note">Demo mode: evaluation runs locally in this browser. Your answer is not sent to a server.</p>
+      </section>
+
+      <section id="feedback" class="feedback-section hidden">
+        <div class="section-title"><div><p class="eyebrow">YOUR LEARNING FEEDBACK</p><h2>Let's build your understanding</h2></div><span class="report-badge">Demo evaluation</span></div>
+        <div class="score-card"><div class="score-circle"><span id="score">0</span><small>concepts</small></div><div><h3 id="feedbackTitle">Your progress</h3><p id="feedbackMessage"></p></div></div>
+        <div class="concept-grid">
+          <article class="concept-box understood"><h3>✓ Understood</h3><ul id="understoodList"></ul></article>
+          <article class="concept-box revisit"><h3>↗ Revisit these</h3><ul id="missingList"></ul></article>
+        </div>
+        <div class="followup-card" id="followupCard">
+          <p class="eyebrow">YOUR NEXT QUESTION</p><h3 id="followupQuestion"></h3>
+          <textarea id="followupAnswer" rows="3" placeholder="Answer the follow-up question..."></textarea>
+          <button class="primary" id="submitFollowup">Check follow-up answer</button>
+          <div id="followupResult" class="followup-result hidden"></div>
+        </div>
+        <div class="report-card hidden" id="finalReport">
+          <p class="eyebrow">SESSION COMPLETE</p><h2>Your learning report</h2><p id="reportSummary"></p>
+          <div class="report-columns"><div><h3>Keep practising</h3><ul id="revisionList"></ul></div><div><h3>Next step</h3><p id="nextStep"></p></div></div>
+          <button class="primary" id="newLesson">Try another explanation</button>
+        </div>
+      </section>
+    </main>
+    <footer><span>EduBridge prototype</span><span>Speak · Understand · Improve</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
