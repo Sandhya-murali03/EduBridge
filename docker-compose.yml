@@ -1,0 +1,7 @@
+services:
+  edubridge:
+    build: .
+    container_name: edubridge-demo
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
